@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " G ",
+  "GFG",
+  " I "
+ ],
+ "key": {
+  "F": {
+   "item": "minecraft:coal",
+   "data": 32767
+  },
+  "G": {
+   "item": "minecraft:glass_pane"
+  },
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  }
+ },
+ "result": {
+  "item": "powergrid:lv_light_bulb",
+  "count": 1
+ }
+}

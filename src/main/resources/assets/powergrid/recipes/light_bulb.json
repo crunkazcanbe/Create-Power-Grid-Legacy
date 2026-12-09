@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " G ",
+  "GWG",
+  " I "
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass_pane"
+  },
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  },
+  "W": {
+   "item": "powergrid:iron_wire"
+  }
+ },
+ "result": {
+  "item": "powergrid:light_bulb",
+  "count": 1
+ }
+}

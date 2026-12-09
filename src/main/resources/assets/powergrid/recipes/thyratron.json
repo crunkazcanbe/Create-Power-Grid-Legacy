@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "H",
+  "E",
+  "I"
+ ],
+ "key": {
+  "E": {
+   "item": "minecraft:ender_pearl"
+  },
+  "H": {
+   "item": "powergrid:heavy_wire_connector"
+  },
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  }
+ },
+ "result": {
+  "item": "powergrid:thyratron",
+  "count": 1
+ }
+}

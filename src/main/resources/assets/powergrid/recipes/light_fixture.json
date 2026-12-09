@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "I",
+  "Z",
+  "P"
+ ],
+ "key": {
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  },
+  "Z": {
+   "type": "forge:ore_dict",
+   "ore": "plateZinc"
+  },
+  "P": {
+   "item": "powergrid:pins"
+  }
+ },
+ "result": {
+  "item": "powergrid:light_fixture",
+  "count": 1
+ }
+}

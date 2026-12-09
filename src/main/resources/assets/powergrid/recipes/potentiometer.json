@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "A",
+  "N",
+  "C"
+ ],
+ "key": {
+  "A": {
+   "item": "create:ingredient",
+   "data": 15
+  },
+  "C": {
+   "item": "minecraft:coal",
+   "data": 32767
+  },
+  "N": {
+   "type": "forge:ore_dict",
+   "ore": "nuggetCopper"
+  }
+ },
+ "result": {
+  "item": "powergrid:potentiometer",
+  "count": 1
+ }
+}

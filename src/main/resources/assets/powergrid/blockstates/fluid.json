@@ -1,0 +1,6 @@
+{
+  "forge_marker": 1,
+  "variants": {
+    "acid": { "model": "forge:fluid", "custom": { "fluid": "powergrid_acid" } }
+  }
+}

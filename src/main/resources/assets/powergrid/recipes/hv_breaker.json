@@ -1,0 +1,29 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "PMP",
+    "PIP",
+    " E "
+  ],
+  "key": {
+    "E": {
+      "item": "powergrid:conductive_casing"
+    },
+    "I": {
+      "type": "forge:ore_dict",
+      "ore": "ingotIron"
+    },
+    "M": {
+      "item": "create:ingredient",
+      "data": 14
+    },
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateCopper"
+    }
+  },
+  "result": {
+    "item": "powergrid:hv_breaker",
+    "count": 1
+  }
+}

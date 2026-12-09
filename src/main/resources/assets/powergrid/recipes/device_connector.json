@@ -1,0 +1,25 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    " Z ",
+    "CAC"
+  ],
+  "key": {
+    "A": {
+      "item": "create:ingredient",
+      "data": 15
+    },
+    "C": {
+      "type": "forge:ore_dict",
+      "ore": "plateCopper"
+    },
+    "Z": {
+      "type": "forge:ore_dict",
+      "ore": "plateZinc"
+    }
+  },
+  "result": {
+    "item": "powergrid:device_connector",
+    "count": 1
+  }
+}

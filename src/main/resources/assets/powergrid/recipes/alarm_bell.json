@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " B ",
+  "BAB",
+  " CI"
+ ],
+ "key": {
+  "A": {
+   "item": "create:ingredient",
+   "data": 15
+  },
+  "B": {
+   "type": "forge:ore_dict",
+   "ore": "plateBrass"
+  },
+  "C": {
+   "item": "powergrid:copper_coil"
+  },
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "ingotIron"
+  }
+ },
+ "result": {
+  "item": "powergrid:alarm_bell",
+  "count": 1
+ }
+}

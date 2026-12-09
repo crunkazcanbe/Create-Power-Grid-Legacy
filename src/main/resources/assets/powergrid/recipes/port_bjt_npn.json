@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "Q",
+  "G",
+  "I"
+ ],
+ "key": {
+  "Q": {
+   "item": "create:ingredient",
+   "data": 4
+  },
+  "G": {
+   "item": "powergrid:golden_wire"
+  },
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  }
+ },
+ "result": {
+  "item": "powergrid:bjt_npn"
+ }
+}

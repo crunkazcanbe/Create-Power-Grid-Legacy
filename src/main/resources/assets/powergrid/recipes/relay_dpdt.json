@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "powergrid:copper_coil"
+  },
+  {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  },
+  {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  },
+  {
+   "item": "create:ingredient",
+   "data": 15
+  }
+ ],
+ "result": {
+  "item": "powergrid:relay_dpdt",
+  "count": 1
+ }
+}

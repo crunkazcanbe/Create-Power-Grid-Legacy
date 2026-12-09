@@ -1,0 +1,11 @@
+{
+  "itemGroup.powergrid": "Create: Power Grid",
+  "powergrid.gui.value_settings.hold_to_edit": "Right-click with an empty hand to change",
+  "powergrid.gui.value_settings.done": "Done",
+  "powergrid.message.connection_reset": "Connection cleared",
+  "powergrid.message.wire_current": "Wire current:",
+  "powergrid.tooltip.heavy_wire": "Heavy wire: only for heavy terminals (HV switches, transformers, heavy wire connectors)",
+  "powergrid.generic.unit.resistance_per_meter": "Resistance",
+  "death.attack.powergrid.live_wire_cutting": "%1$s cut a live wire",
+  "death.attack.powergrid.overloaded_machine": "%1$s was blown up by an overloaded %2$s"
+}

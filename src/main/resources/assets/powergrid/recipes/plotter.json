@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " P",
+  "SV",
+  " A"
+ ],
+ "key": {
+  "P": {
+   "item": "minecraft:paper"
+  },
+  "S": {
+   "item": "create:shaft"
+  },
+  "V": {
+   "item": "powergrid:voltage_gauge"
+  },
+  "A": {
+   "item": "create:casing",
+   "data": 0
+  }
+ },
+ "result": {
+  "item": "powergrid:plotter",
+  "count": 1
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "type": "forge:ore_dict",
+   "ore": "slabWood"
+  }
+ ],
+ "result": {
+  "item": "powergrid:empty_circuit",
+  "count": 2
+ }
+}

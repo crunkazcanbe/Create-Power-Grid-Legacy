@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "WGW",
+  "CEV"
+ ],
+ "key": {
+  "W": {
+   "item": "powergrid:wire"
+  },
+  "G": {
+   "item": "powergrid:electrical_gizmo"
+  },
+  "C": {
+   "item": "powergrid:current_gauge"
+  },
+  "E": {
+   "item": "powergrid:conductive_casing"
+  },
+  "V": {
+   "item": "powergrid:voltage_gauge"
+  }
+ },
+ "result": {
+  "item": "powergrid:multimeter",
+  "count": 1
+ }
+}

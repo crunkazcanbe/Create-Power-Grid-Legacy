@@ -1,0 +1,19 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:lever"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "plateCopper"
+    },
+    {
+      "item": "powergrid:conductive_casing"
+    }
+  ],
+  "result": {
+    "item": "powergrid:mv_switch",
+    "count": 1
+  }
+}

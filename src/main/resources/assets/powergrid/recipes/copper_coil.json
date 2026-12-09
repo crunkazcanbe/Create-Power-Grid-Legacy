@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " WC",
+    "WSW",
+    "CW "
+  ],
+  "key": {
+    "C": {
+      "item": "create:ingredient",
+      "data": 13
+    },
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "W": {
+      "item": "powergrid:wire"
+    }
+  },
+  "result": {
+    "item": "powergrid:copper_coil"
+  }
+}

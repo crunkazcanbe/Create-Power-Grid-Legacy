@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "C",
+  "R",
+  "I"
+ ],
+ "key": {
+  "C": {
+   "type": "forge:ore_dict",
+   "ore": "plateCopper"
+  },
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  },
+  "R": {
+   "item": "create:ingredient",
+   "data": 4
+  }
+ },
+ "result": {
+  "item": "powergrid:vfet",
+  "count": 1
+ }
+}

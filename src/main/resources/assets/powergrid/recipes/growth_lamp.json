@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "GQG",
+  "GWG",
+  " I "
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass_pane"
+  },
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  },
+  "Q": {
+   "item": "minecraft:quartz"
+  },
+  "W": {
+   "item": "powergrid:iron_wire"
+  }
+ },
+ "result": {
+  "item": "powergrid:growth_lamp",
+  "count": 1
+ }
+}

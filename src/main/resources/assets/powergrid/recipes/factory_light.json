@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "I",
+  "C",
+  "G"
+ ],
+ "key": {
+  "C": {
+   "item": "create:ingredient",
+   "data": 15
+  },
+  "G": {
+   "item": "minecraft:glass_pane"
+  },
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  }
+ },
+ "result": {
+  "item": "powergrid:factory_light",
+  "count": 1
+ }
+}

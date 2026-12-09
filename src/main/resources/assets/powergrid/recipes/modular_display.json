@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "PPP",
+  " C ",
+  " I "
+ ],
+ "key": {
+  "P": {
+   "item": "powergrid:pins"
+  },
+  "C": {
+   "item": "powergrid:conductive_casing"
+  },
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  }
+ },
+ "result": {
+  "item": "powergrid:modular_display",
+  "count": 1
+ }
+}

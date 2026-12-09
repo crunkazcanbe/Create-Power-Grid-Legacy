@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "A",
+  "T",
+  "I"
+ ],
+ "key": {
+  "A": {
+   "item": "minecraft:prismarine_crystals"
+  },
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  },
+  "T": {
+   "item": "powergrid:triode"
+  }
+ },
+ "result": {
+  "item": "powergrid:pentode",
+  "count": 1
+ }
+}

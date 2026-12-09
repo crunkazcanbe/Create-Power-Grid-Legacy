@@ -1,0 +1,8 @@
+{
+  "powergrid.gui.circuit_designer.title": "Circuit Designer",
+  "powergrid.gui.circuit_designer.save_to_item": "Write the design onto the schematic in the slot above",
+  "powergrid.gui.circuit_designer.load_from_item": "Load the design of the schematic / circuit board on the left",
+  "powergrid.message.circuit_assembly.missing": "None of the missing components are in your inventory",
+  "powergrid.tooltip.circuit_assembly.port_hint": "Right-click with the circuit in hand to insert the next component from your inventory",
+  "powergrid.recipe.port_stand_in": "Port stand-in recipe (upstream uses Create machines)"
+}

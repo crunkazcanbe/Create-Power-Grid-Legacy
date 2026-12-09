@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "Q",
+  "G",
+  "I"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glowstone_dust"
+  },
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  },
+  "Q": {
+   "item": "create:ingredient",
+   "data": 4
+  }
+ },
+ "result": {
+  "item": "powergrid:triode",
+  "count": 1
+ }
+}

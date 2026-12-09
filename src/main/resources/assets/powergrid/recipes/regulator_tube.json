@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "A",
+  "G",
+  "I"
+ ],
+ "key": {
+  "A": {
+   "item": "minecraft:prismarine_crystals"
+  },
+  "G": {
+   "item": "minecraft:glowstone_dust"
+  },
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  }
+ },
+ "result": {
+  "item": "powergrid:regulator_tube",
+  "count": 1
+ }
+}

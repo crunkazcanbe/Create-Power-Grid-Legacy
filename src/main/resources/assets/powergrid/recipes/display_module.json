@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " A ",
+  "ICI",
+  " P "
+ ],
+ "key": {
+  "A": {
+   "item": "create:ingredient",
+   "data": 15
+  },
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  },
+  "C": {
+   "item": "powergrid:copper_coil"
+  },
+  "P": {
+   "item": "minecraft:paper"
+  }
+ },
+ "result": {
+  "item": "powergrid:display_module",
+  "count": 1
+ }
+}

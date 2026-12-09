@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " P ",
+  "I I",
+  " A "
+ ],
+ "key": {
+  "A": {
+   "item": "create:casing",
+   "data": 0
+  },
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  },
+  "P": {
+   "item": "powergrid:pins"
+  }
+ },
+ "result": {
+  "item": "powergrid:spark_gap",
+  "count": 1
+ }
+}

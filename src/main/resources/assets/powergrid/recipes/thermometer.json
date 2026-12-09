@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " R ",
+  "CSI"
+ ],
+ "key": {
+  "R": {
+   "item": "minecraft:compass"
+  },
+  "C": {
+   "type": "forge:ore_dict",
+   "ore": "plateCopper"
+  },
+  "S": {
+   "item": "powergrid:resistive_coil"
+  },
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  }
+ },
+ "result": {
+  "item": "powergrid:thermometer",
+  "count": 1
+ }
+}

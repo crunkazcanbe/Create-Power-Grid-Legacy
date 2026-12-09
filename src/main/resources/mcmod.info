@@ -1,0 +1,23 @@
+[{
+  "modid": "${mod_id}",
+  "name": "${mod_name}",
+  "description": "${mod_description}",
+  "version": "${mod_version}",
+  "mcversion": "1.12.2",
+  "url": "https://github.com/patryk3211/PowerGrid",
+  "authorList": ["patryk3211", "AmeliaCute", "crunkazcanbe (1.12.2 port)"],
+  "credits": "${mod_credits}",
+  "logoFile": "assets/powergrid/icon.png",
+  "dependencies": ["create"]
+},
+{
+  "modid": "powerchip",
+  "name": "Create: Power Chip (Legacy)",
+  "description": "Circuits inside your circuits! Pack a circuit design into a placeable chip; chips nest inside chips (5 deep). 1.12.2 port of Create: Power Chip by AmeliaCute (MIT), part of Create: Power Grid Legacy.",
+  "version": "2.1.2-legacy",
+  "mcversion": "1.12.2",
+  "url": "https://github.com/AmeliaCute/Create-Power-Chip",
+  "authorList": ["AmeliaCute", "crunkazcanbe (1.12.2 port)"],
+  "credits": "${mod_credits}",
+  "dependencies": ["powergrid"]
+}]

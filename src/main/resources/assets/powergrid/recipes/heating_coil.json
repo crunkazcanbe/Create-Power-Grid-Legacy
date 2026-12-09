@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " P ",
+  "IRI",
+  "IRI"
+ ],
+ "key": {
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  },
+  "P": {
+   "item": "powergrid:pins"
+  },
+  "R": {
+   "item": "powergrid:resistive_coil"
+  }
+ },
+ "result": {
+  "item": "powergrid:heating_coil",
+  "count": 1
+ }
+}

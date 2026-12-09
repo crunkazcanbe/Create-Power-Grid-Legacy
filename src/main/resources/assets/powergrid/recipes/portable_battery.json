@@ -1,0 +1,1 @@
+{"type":"forge:ore_shaped","pattern":[" C ","ZDZ","ZBZ"],"key":{"B":{"item":"powergrid:battery"},"C":{"item":"powergrid:device_connector"},"D":{"item":"powergrid:electrical_gizmo"},"Z":{"type":"forge:ore_dict","ore":"plateZinc"}},"result":{"item":"powergrid:portable_battery"}}

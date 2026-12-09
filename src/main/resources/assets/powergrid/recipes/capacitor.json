@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " I ",
+  "ZPC",
+  " I "
+ ],
+ "key": {
+  "C": {
+   "type": "forge:ore_dict",
+   "ore": "plateCopper"
+  },
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  },
+  "P": {
+   "item": "minecraft:paper"
+  },
+  "Z": {
+   "type": "forge:ore_dict",
+   "ore": "plateZinc"
+  }
+ },
+ "result": {
+  "item": "powergrid:capacitor",
+  "count": 1
+ }
+}

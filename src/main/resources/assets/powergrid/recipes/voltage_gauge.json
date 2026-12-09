@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "C",
+  "c",
+  "A"
+ ],
+ "key": {
+  "C": {
+   "item": "minecraft:compass"
+  },
+  "c": {
+   "item": "powergrid:copper_coil"
+  },
+  "A": {
+   "item": "powergrid:conductive_casing"
+  }
+ },
+ "result": {
+  "item": "powergrid:voltage_gauge",
+  "count": 1
+ }
+}

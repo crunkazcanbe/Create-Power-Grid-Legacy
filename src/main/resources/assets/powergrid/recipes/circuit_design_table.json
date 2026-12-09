@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "ES",
+  "OP",
+  " C"
+ ],
+ "key": {
+  "C": {
+   "item": "powergrid:conductive_casing"
+  },
+  "E": {
+   "item": "create:ingredient",
+   "data": 10
+  },
+  "O": {
+   "item": "powergrid:socket"
+  },
+  "P": {
+   "item": "powergrid:copper_plating"
+  },
+  "S": {
+   "item": "create:empty_schematic"
+  }
+ },
+ "result": {
+  "item": "powergrid:circuit_design_table",
+  "count": 1
+ }
+}

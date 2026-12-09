@@ -1,0 +1,8 @@
+{
+  "powergrid.generic.unit.rpm": "RPM",
+  "powergrid.gui.generator.info_header": "Generator",
+  "powergrid.gui.electric_pump.info_header": "Electric Pump",
+  "powergrid.gui.punch_card.title": "Punch Card",
+  "powergrid.gui.punch_card.save": "Save",
+  "death.attack.spinning_rotor": "%1$s got caught in a spinning rotor"
+}

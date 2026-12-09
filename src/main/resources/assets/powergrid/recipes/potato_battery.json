@@ -1,0 +1,1 @@
+{"type":"forge:ore_shapeless","ingredients":[{"item":"minecraft:potato"},{"type":"forge:ore_dict","ore":"plateZinc"},{"type":"forge:ore_dict","ore":"plateCopper"}],"result":{"item":"powergrid:potato_battery"}}

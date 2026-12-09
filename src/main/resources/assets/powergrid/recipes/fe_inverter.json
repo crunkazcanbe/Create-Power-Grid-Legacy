@@ -1,0 +1,1 @@
+{"type":"forge:ore_shaped","pattern":[" G ","MCP"],"key":{"C":{"type":"forge:ore_dict","ore":"cardboard"},"G":{"item":"powergrid:electrical_gizmo"},"M":{"item":"powergrid:copper_coil"},"P":{"item":"powergrid:pins"}},"result":{"item":"powergrid:fe_inverter"}}

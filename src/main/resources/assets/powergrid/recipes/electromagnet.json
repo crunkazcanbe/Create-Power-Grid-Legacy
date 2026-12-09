@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " E ",
+  "CIC",
+  "CCC"
+ ],
+ "key": {
+  "C": {
+   "item": "powergrid:copper_coil"
+  },
+  "E": {
+   "item": "powergrid:conductive_casing"
+  },
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  }
+ },
+ "result": {
+  "item": "powergrid:electromagnet",
+  "count": 1
+ }
+}

@@ -1,0 +1,9 @@
+{
+  "powergrid.gui.battery.info_header": "Battery",
+  "powergrid.gui.battery.voltage": "Voltage:",
+  "powergrid.gui.battery.current": "Output current:",
+  "powergrid.gui.fe_inverter.info_header": "FE Inverter",
+  "powergrid.gui.solar_panel.info_header": "Solar Panel",
+  "powergrid.tooltip.solar_panel.connect": "Connect with a Power Cord or a Device Connector",
+  "entity.powergrid.zap_projectile.name": "Electric Bolt"
+}

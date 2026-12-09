@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "B",
+  "G",
+  "I"
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:glass"
+  },
+  "G": {
+   "item": "minecraft:glowstone_dust"
+  },
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  }
+ },
+ "result": {
+  "item": "powergrid:neon_bulb",
+  "count": 1
+ }
+}

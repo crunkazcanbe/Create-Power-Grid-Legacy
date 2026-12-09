@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shapeless","ingredients":[{"item":"powergrid:conductive_casing"},{"type":"forge:ore_dict","ore":"nuggetIron"},{"type":"forge:ore_dict","ore":"plateIron"}],"result":{"item":"powergrid:cord_junction","count":3}}

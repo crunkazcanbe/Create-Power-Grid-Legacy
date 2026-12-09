@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "RC"
+ ],
+ "key": {
+  "C": {
+   "type": "forge:ore_dict",
+   "ore": "plateCopper"
+  },
+  "R": {
+   "item": "create:ingredient",
+   "data": 4
+  }
+ },
+ "result": {
+  "item": "powergrid:diode",
+  "count": 1
+ }
+}

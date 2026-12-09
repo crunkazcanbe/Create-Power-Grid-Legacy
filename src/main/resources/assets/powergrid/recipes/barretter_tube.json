@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "Q",
+  "I",
+  "P"
+ ],
+ "key": {
+  "I": {
+   "item": "powergrid:iron_wire"
+  },
+  "P": {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  },
+  "Q": {
+   "item": "minecraft:quartz"
+  }
+ },
+ "result": {
+  "item": "powergrid:barretter_tube",
+  "count": 1
+ }
+}
