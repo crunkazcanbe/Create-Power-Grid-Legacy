@@ -11,5 +11,7 @@ public final class Groups {
         org.patryk3211.powergrid.collections.groups.StorageGroup.init();
         org.patryk3211.powergrid.collections.groups.CircuitsGroup.init();
         org.patryk3211.powergrid.collections.groups.PowerChipGroup.init();
+        // Create: Power Components (MoreGrid contributors, MIT): its components join the circuit editor here
+        com.feb.moregrid.MoreGrid.registerComponents();
     }
 }

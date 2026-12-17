@@ -1,0 +1,34 @@
+# Circuit transformer 10:6 step-down
+C moregrid:dry_cell 0 1 moregrid:dry_cell_count=12
+C moregrid:transformer 6 1 moregrid:transformer_primary_turns=10 moregrid:transformer_secondary_turns=6
+C powergrid:light_bulb 12 1 
+C powergrid:voltage_gauge 10 9 powergrid:voltage_gauge_max=20
+C powergrid:voltage_gauge 1 9 powergrid:voltage_gauge_max=20
+C powergrid:connector 6 13 powergrid:label=GND
+h 0 0 5
+v 3 4 9
+v 5 0 4
+h 4 3 5
+h 1 5 6
+v 0 0 2
+v 6 4 12
+h 14 0 7
+v 0 4 14
+v 2 2 4
+h 2 2 4
+v 3 13 14
+v 5 12 14
+h 4 0 2
+h 12 5 6
+v 11 1 8
+v 12 8 9
+h 8 11 12
+h 2 11 12
+h 1 10 11
+v 15 2 14
+v 9 5 14
+h 14 9 15
+v 12 13 14
+h 2 14 15
+v 10 4 5
+h 5 9 10

@@ -1,0 +1,36 @@
+# SCR latch (button sets, DIP resets)
+C moregrid:dry_cell 1 12 moregrid:dry_cell_count=8
+C powergrid:light_bulb 6 1 
+C moregrid:scr 11 6 
+C powergrid:button 1 5 
+C powergrid:resistor 5 9 powergrid:resistor_value=470
+C moregrid:dip 14 11 powergrid:label=RESET moregrid:dip_state=true
+C powergrid:connector 8 13 powergrid:label=GND
+v 0 2 13
+h 2 0 6
+h 6 0 1
+h 13 0 1
+v 9 2 7
+h 7 9 11
+h 2 8 9
+v 4 6 10
+h 6 3 4
+h 10 4 5
+h 9 10 14
+v 10 9 10
+h 5 12 14
+v 12 5 6
+v 14 5 9
+h 10 9 10
+h 8 8 12
+v 12 7 8
+h 11 10 14
+v 8 8 12
+h 12 8 10
+h 7 12 13
+v 10 11 12
+h 12 11 14
+h 14 6 11
+v 6 13 14
+h 13 5 6
+v 11 12 14

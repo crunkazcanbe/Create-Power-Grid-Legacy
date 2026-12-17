@@ -1,0 +1,24 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  " I ",
+  "CSC",
+  " I "
+ ],
+ "key": {
+  "C": {
+   "item": "powergrid:wire"
+  },
+  "S": {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  },
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "nuggetIron"
+  }
+ },
+ "result": {
+  "item": "moregrid:buzzer"
+ }
+}

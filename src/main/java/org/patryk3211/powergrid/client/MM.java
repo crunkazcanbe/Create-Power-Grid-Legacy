@@ -84,7 +84,7 @@ public final class MM implements ICustomModelLoader {
 
     // ------------------------------------------------------------------ loader
     @Override
-    public void onResourceManagerReload(IResourceManager rm) { resources = rm; JSON.clear(); }
+    public void onResourceManagerReload(IResourceManager rm) { resources = rm; JSON.clear(); FIT = null; }
 
     @Override
     public boolean accepts(ResourceLocation rl) {
@@ -95,7 +95,7 @@ public final class MM implements ICustomModelLoader {
     public IModel loadModel(ResourceLocation rl) {
         Spec s = SPECS.get(((ModelResourceLocation) rl).getVariant());
         if (s == null) throw new IllegalStateException("no powergrid model spec " + rl);
-        return new Unbaked(s);
+        return new Unbaked(s, ((ModelResourceLocation) rl).getVariant());
     }
 
     // ------------------------------------------------------------------ json
@@ -167,7 +167,8 @@ public final class MM implements ICustomModelLoader {
     // ------------------------------------------------------------------ unbaked
     static final class Unbaked implements IModel {
         final Spec spec;
-        Unbaked(Spec s) { this.spec = s; }
+        final String key;
+        Unbaked(Spec s, String key) { this.spec = s; this.key = key; }
 
         private Map<String, String> texOf(Part p, Resolved r) {
             Map<String, String> t = new HashMap<>(r.tex);
@@ -211,7 +212,9 @@ public final class MM implements ICustomModelLoader {
                 }
             }
             if (particle == null) particle = sprites.apply(new ResourceLocation("minecraft:missingno"));
-            return new Baked(general, faces, particle, ao, this.spec.guiScale);
+            Baked out = new Baked(general, faces, particle, ao, this.spec.guiScale);
+            out.transforms = finish(out.transforms, this.spec.parts.isEmpty() ? null : displayOf(this.spec.parts.get(0).model), this.key);
+            return out;
         }
 
         @Override
@@ -231,10 +234,76 @@ public final class MM implements ICustomModelLoader {
         return m;
     }
 
+
+    // ------------------------------------------------------------------ item icon fit (bcicons slot check, 12-10)
+    /** models/mm_gui.json: spec key -> [k, dx, dy]: the GUI transform is scaled by k about the slot centre and moved
+     *  dx/dy px (y up), so the icon sits inside its 16x16 slot (measured with the bcicons slot check) */
+    private static Map<String, float[]> FIT;
+
+    @Nullable
+    static float[] fit(String key) {
+        if (FIT == null) {
+            FIT = new HashMap<>();
+            try (IResource r = resources.getResource(new ResourceLocation("powergrid", "models/mm_gui.json")); InputStream in = r.getInputStream()) {
+                for (Map.Entry<String, JsonElement> e : new JsonParser().parse(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject().entrySet()) {
+                    JsonArray a = e.getValue().getAsJsonArray();
+                    FIT.put(e.getKey(), new float[]{a.get(0).getAsFloat(), a.get(1).getAsFloat(), a.get(2).getAsFloat()});
+                }
+            } catch (Exception ignored) {}
+        }
+        return key == null ? null : FIT.get(key);
+    }
+
+    /** the spec's item transforms: base, then (if honoured) the original model json's "display" per type, then the slot fit */
+    static ImmutableMap<ItemCameraTransforms.TransformType, TRSRTransformation> finish(ImmutableMap<ItemCameraTransforms.TransformType, TRSRTransformation> base,
+                                                                                      @Nullable JsonObject disp, @Nullable String key) {
+        Map<ItemCameraTransforms.TransformType, TRSRTransformation> m = new EnumMap<>(ItemCameraTransforms.TransformType.class);
+        m.putAll(base);
+        if (disp != null) {
+            String[][] names = {{"thirdperson_righthand", "THIRD_PERSON_RIGHT_HAND"}, {"thirdperson_lefthand", "THIRD_PERSON_LEFT_HAND"},
+                    {"firstperson_righthand", "FIRST_PERSON_RIGHT_HAND"}, {"firstperson_lefthand", "FIRST_PERSON_LEFT_HAND"},
+                    {"head", "HEAD"}, {"gui", "GUI"}, {"ground", "GROUND"}, {"fixed", "FIXED"}};
+            for (String[] n : names) {
+                String k = disp.has(n[0]) ? n[0] : n[0].endsWith("lefthand") && disp.has(n[0].replace("left", "right")) ? n[0].replace("left", "right") : null;
+                if (k == null) continue;
+                JsonObject t = disp.getAsJsonObject(k);
+                float[] r = vec3(t, "rotation", 0), tr = vec3(t, "translation", 0), sc = vec3(t, "scale", 1);
+                m.put(ItemCameraTransforms.TransformType.valueOf(n[1]), TRSRTransformation.blockCenterToCorner(TRSRTransformation.from(new ItemTransformVec3f(
+                        new org.lwjgl.util.vector.Vector3f(r[0], r[1], r[2]), new org.lwjgl.util.vector.Vector3f(tr[0] / 16F, tr[1] / 16F, tr[2] / 16F),
+                        new org.lwjgl.util.vector.Vector3f(sc[0], sc[1], sc[2])))));
+            }
+        }
+        float[] f = fit(key);
+        if (f != null) {
+            Matrix4f a = new Matrix4f(); a.setIdentity(); a.setScale(f[0]); a.setTranslation(new javax.vecmath.Vector3f(f[1] / 16F, f[2] / 16F, 0));
+            TRSRTransformation g = m.getOrDefault(ItemCameraTransforms.TransformType.GUI, TRSRTransformation.identity());
+            m.put(ItemCameraTransforms.TransformType.GUI, TRSRTransformation.blockCenterToCorner(new TRSRTransformation(a).compose(TRSRTransformation.blockCornerToCenter(g))));
+        }
+        return ImmutableMap.copyOf(m);
+    }
+
+    /** the first "display" block up a model's parent chain */
+    @Nullable
+    static JsonObject displayOf(ResourceLocation id) {
+        for (int guard = 0; id != null && !"minecraft".equals(id.getNamespace()) && guard < 16; guard++) {   // the mod's own jsons only
+            JsonObject o = json(id);
+            if (o == null) return null;
+            if (o.has("display")) return o.getAsJsonObject("display");
+            id = o.has("parent") ? rl(o.get("parent").getAsString()) : null;
+        }
+        return null;
+    }
+
+    static float[] vec3(JsonObject o, String k, float def) {
+        if (!o.has(k)) return new float[]{def, def, def};
+        JsonArray a = o.getAsJsonArray(k);
+        return new float[]{a.get(0).getAsFloat(), a.get(1).getAsFloat(), a.get(2).getAsFloat()};
+    }
+
     // ------------------------------------------------------------------ baked
     static final class Baked implements IBakedModel {
         final List<BakedQuad> general; final Map<EnumFacing, List<BakedQuad>> faces; final TextureAtlasSprite particle; final boolean ao;
-        final ImmutableMap<ItemCameraTransforms.TransformType, TRSRTransformation> transforms;
+        ImmutableMap<ItemCameraTransforms.TransformType, TRSRTransformation> transforms;
 
         Baked(List<BakedQuad> g, Map<EnumFacing, List<BakedQuad>> f, TextureAtlasSprite p, boolean ao, float gui) {
             this.general = g; this.faces = f; this.particle = p; this.ao = ao;

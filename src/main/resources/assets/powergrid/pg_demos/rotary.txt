@@ -1,0 +1,28 @@
+# Rotary switch LAMP / OFF / BUZZ
+C moregrid:dry_cell 1 11 moregrid:dry_cell_count=8
+C moregrid:rotary_switch 6 4 moregrid:rotary_layout=ONE_ZERO_TWO moregrid:rotary_position=1 moregrid:rotary_position_names=LAMP/OFF/BUZZ
+C powergrid:light_bulb 1 1 
+C moregrid:buzzer 12 1 
+C powergrid:connector 11 11 powergrid:label=GND
+h 7 0 7
+v 0 7 12
+v 7 6 7
+h 12 0 1
+h 4 0 6
+h 2 0 1
+v 0 2 4
+h 1 8 12
+v 8 1 4
+v 8 7 8
+h 3 9 13
+v 6 8 12
+h 8 6 8
+h 12 5 12
+h 0 4 14
+v 13 2 3
+h 2 3 4
+v 9 3 7
+v 14 0 2
+h 7 8 9
+v 4 0 2
+h 2 13 14

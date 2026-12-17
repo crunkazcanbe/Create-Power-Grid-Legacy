@@ -33,6 +33,10 @@ public class PowerGrid {
     public static final String MOD_ID = "powergrid";
     public static final String VERSION = "0.1.0";
     public static final Logger LOGGER = LogManager.getLogger("PowerGrid");
+    static {
+        // upstream PowerGrid.init: the solver logs through this (left null in the port -> NPE on client sync warnings)
+        org.patryk3211.powergrid.electricity.sim.ElectricalNetwork.LOGGER = LOGGER;
+    }
 
     @Mod.Instance(MOD_ID)
     public static PowerGrid instance;

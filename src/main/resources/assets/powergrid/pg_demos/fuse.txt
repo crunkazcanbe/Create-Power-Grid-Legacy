@@ -1,0 +1,29 @@
+# Cartridge fuse 0.5 A on a 10 ohm load
+C moregrid:dry_cell 1 1 moregrid:dry_cell_count=12
+C powergrid:switch 1 7 powergrid:label=LOAD
+C moregrid:fuse 9 1 moregrid:fuse_rated_current=0.5 moregrid:fuse_trip_time_2x=1.0
+C powergrid:resistor 9 8 powergrid:resistor_value=10
+C powergrid:connector 1 12 powergrid:label=GND
+h 8 0 1
+v 0 2 8
+h 2 0 1
+h 8 4 5
+h 2 6 9
+v 5 4 8
+v 6 2 4
+h 4 5 6
+v 8 4 9
+h 2 13 14
+h 4 8 14
+h 9 8 9
+v 14 2 4
+h 11 2 14
+v 14 5 11
+h 0 5 14
+h 9 13 14
+v 2 11 13
+v 14 0 1
+h 1 14 15
+v 5 0 2
+v 15 1 5
+h 5 14 15

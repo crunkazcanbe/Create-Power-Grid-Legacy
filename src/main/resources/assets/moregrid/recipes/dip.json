@@ -1,0 +1,18 @@
+{
+ "type": "forge:ore_shapeless",
+ "ingredients": [
+  {
+   "item": "minecraft:lever"
+  },
+  {
+   "item": "powergrid:pins"
+  },
+  {
+   "type": "forge:ore_dict",
+   "ore": "plateZinc"
+  }
+ ],
+ "result": {
+  "item": "moregrid:dip"
+ }
+}

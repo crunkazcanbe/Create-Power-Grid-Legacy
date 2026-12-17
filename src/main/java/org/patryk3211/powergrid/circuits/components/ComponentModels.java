@@ -14,7 +14,8 @@ import org.patryk3211.powergrid.client.PGRender;
 @SideOnly(Side.CLIENT)
 public class ComponentModels {
     public static String key(ResourceLocation componentModelId) {
-        return "component/" + componentModelId.getPath();
+        // add-on namespaces get their own key (moregrid:fuse must not clash with a powergrid component of the same name)
+        return ("powergrid".equals(componentModelId.getNamespace()) ? "" : componentModelId.getNamespace() + "/") + "component/" + componentModelId.getPath();
     }
 
     /** register every component model as a partial (before model baking) */

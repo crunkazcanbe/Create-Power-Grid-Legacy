@@ -1,0 +1,21 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  " C ",
+  "GCG",
+  " C "
+ ],
+ "key": {
+  "C": {
+   "type": "forge:ore_dict",
+   "ore": "nuggetCopper"
+  },
+  "G": {
+   "item": "minecraft:glass_pane"
+  }
+ },
+ "result": {
+  "item": "moregrid:fuse",
+  "count": 4
+ }
+}

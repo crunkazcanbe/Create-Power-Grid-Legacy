@@ -24,7 +24,7 @@ import java.util.UUID;
  */
 public class CircuitTestCommand extends CommandBase {
     @Override public String getName() { return "pgcircuit"; }
-    @Override public String getUsage(ICommandSender s) { return "/pgcircuit xor <x y z> | /pgcircuit chip <x y z>"; }
+    @Override public String getUsage(ICommandSender s) { return "/pgcircuit xor <x y z> | /pgcircuit chip <x y z> | /pgcircuit demo <x y z> <name>"; }
     @Override public int getRequiredPermissionLevel() { return 2; }
 
     private static PlacedComponent pin(int x, int y, int pin, String label) {
@@ -89,6 +89,40 @@ public class CircuitTestCommand extends CommandBase {
                     n++;
                 }
                 sender.sendMessage(new TextComponentString("routed " + n + " chip pads"));
+            }
+            case "demo" -> {
+                // a demo board from assets/powergrid/pg_demos/<name>.txt (made by tools/demo_router/route.py):
+                // "# title", "C <component id> <x> <y> [property=value ...]" ('~' = space), "h <y> <x1> <x2>", "v <x> <y1> <y2>"
+                if (args.length < 5) throw new CommandException(getUsage(sender));
+                var in = CircuitTestCommand.class.getResourceAsStream("/assets/powergrid/pg_demos/" + args[4] + ".txt");
+                if (in == null) throw new CommandException("no demo " + args[4]);
+                try (var r = new java.io.BufferedReader(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8))) {
+                    String line;
+                    while ((line = r.readLine()) != null) {
+                        var t = line.trim().split("\\s+");
+                        if (line.startsWith("# ")) { s.setName(line.substring(2).trim()); continue; }
+                        switch (t[0]) {
+                            case "C" -> {
+                                var comp = org.patryk3211.powergrid.circuits.components.ComponentRegistry.get(new net.minecraft.util.ResourceLocation(t[1]));
+                                int x = Integer.parseInt(t[2]), y = Integer.parseInt(t[3]);
+                                var placed = new PlacedComponent(comp, x, y, UUID.randomUUID());
+                                for (int i = 4; i < t.length; i++) {
+                                    int eq = t[i].indexOf('=');
+                                    var id = new net.minecraft.util.ResourceLocation(t[i].substring(0, eq));
+                                    var prop = comp.getProperties().stream().filter(p -> p.id().equals(id)).findFirst()
+                                            .orElseThrow(() -> new CommandException("no property " + id + " on " + t[1]));
+                                    placed.setString(prop, t[i].substring(eq + 1).replace('~', ' '));
+                                }
+                                s.placeComponent(placed, x, y);
+                            }
+                            case "h" -> front.addHorizontalLine(Integer.parseInt(t[1]), Integer.parseInt(t[2]), Integer.parseInt(t[3]));
+                            case "v" -> front.addVerticalLine(Integer.parseInt(t[1]), Integer.parseInt(t[2]), Integer.parseInt(t[3]));
+                            default -> { }
+                        }
+                    }
+                } catch (java.io.IOException e) {
+                    throw new CommandException(e.toString());
+                }
             }
             default -> throw new CommandException(getUsage(sender));
         }

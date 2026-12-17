@@ -166,6 +166,11 @@ if (propertyBool('use_access_transformer')) {
 }
 
 processResources {
+    // licences + notice as resources so every jar (incl. the reobf release jar) carries them
+    from('LICENSE') { into 'META-INF' }
+    from('LICENSE-MIT-PowerChip.md') { into 'META-INF' }
+    from('LICENSE-MIT-PowerComponents.md') { into 'META-INF' }
+    from('NOTICE.md') { into 'META-INF' }
 
     // Never ship session logs or editor droppings inside the mod. A Recall history.md
     // once landed in assets/ and bloated the jar from 0.5MB to 3.3MB — and it would have
@@ -211,9 +216,6 @@ processResources {
 }
 
 jar {
-    from('LICENSE') { into 'META-INF' }
-    from('LICENSE-MIT-PowerChip.md') { into 'META-INF' }
-    from('NOTICE.md') { into 'META-INF' }
     manifest {
         def attribute_map = [:]
         if (propertyBool('is_coremod')) {

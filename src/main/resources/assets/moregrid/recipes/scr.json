@@ -1,0 +1,28 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  " D ",
+  "RBR",
+  " C "
+ ],
+ "key": {
+  "D": {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  },
+  "B": {
+   "item": "powergrid:bjt_npn"
+  },
+  "R": {
+   "type": "forge:ore_dict",
+   "ore": "dustRedstone"
+  },
+  "C": {
+   "type": "forge:ore_dict",
+   "ore": "plateCopper"
+  }
+ },
+ "result": {
+  "item": "moregrid:scr"
+ }
+}

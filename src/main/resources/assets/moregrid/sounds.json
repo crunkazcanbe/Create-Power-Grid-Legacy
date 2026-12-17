@@ -1,0 +1,12 @@
+{
+ "annunciator": {
+  "category": "block",
+  "subtitle": "subtitles.moregrid.annunciator",
+  "sounds": [
+   {
+    "name": "moregrid:annunciator",
+    "stream": true
+   }
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  " L ",
+  " Z ",
+  " P "
+ ],
+ "key": {
+  "L": {
+   "item": "minecraft:lever"
+  },
+  "Z": {
+   "type": "forge:ore_dict",
+   "ore": "plateZinc"
+  },
+  "P": {
+   "item": "powergrid:pins"
+  }
+ },
+ "result": {
+  "item": "moregrid:rotary_switch"
+ }
+}

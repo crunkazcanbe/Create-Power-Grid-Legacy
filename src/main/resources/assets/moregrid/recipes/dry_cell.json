@@ -1,0 +1,24 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  " Z ",
+  "PCP",
+  " Z "
+ ],
+ "key": {
+  "Z": {
+   "type": "forge:ore_dict",
+   "ore": "plateZinc"
+  },
+  "P": {
+   "item": "minecraft:paper"
+  },
+  "C": {
+   "item": "minecraft:coal",
+   "data": 1
+  }
+ },
+ "result": {
+  "item": "moregrid:dry_cell"
+ }
+}
